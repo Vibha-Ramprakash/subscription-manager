@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subscription Manager · The Full Setup</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --cream:#F5F0E8;--warm:#E8DFD3;--white:#FFFFFF;--dark:#2D2320;--mid:#6B5C53;
+  --berry:#A8174A;--pink:#F2B8C6;--gingham:#E8A0A0;--sage:#6B8856;--dark-sage:#3D5230;--burgundy:#7A1B1B;--amber:#8B6800;
+  --fd:'Playfair Display',Georgia,serif;--fb:'DM Sans',-apple-system,sans-serif;--fm:'DM Mono',monospace;
+  --r-sm:6px;--r-md:10px;--r-lg:14px;--r-full:999px;--shadow:0 2px 12px rgba(45,35,32,.06);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:var(--fb);background:var(--cream);color:var(--dark);line-height:1.6;padding:34px 24px 70px;}
+.wrap{max-width:760px;margin:0 auto;}
+h1{font-family:var(--fd);font-size:32px;font-weight:800;line-height:1.15;}
+h2{font-family:var(--fd);font-size:20px;font-weight:700;}
+h3{font-family:var(--fd);font-size:15px;font-weight:700;}
+p{font-size:13.5px;color:var(--mid);}
+.divider{width:48px;height:3px;background:var(--berry);border-radius:2px;margin:12px 0 16px;}
+.badge{display:inline-flex;align-items:center;gap:7px;background:var(--white);border:1.5px solid var(--berry);color:var(--berry);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:5px 12px;border-radius:var(--r-full);}
+.lead{font-size:14.5px;color:var(--dark);margin-top:8px;}
+.outcome{background:var(--white);border:1px solid var(--warm);border-radius:var(--r-lg);padding:18px 20px;margin-top:20px;box-shadow:var(--shadow);}
+.outcome h3{margin-bottom:8px;}
+.outcome ul{list-style:none;}
+.outcome li{font-size:13px;color:var(--dark);padding:4px 0 4px 22px;position:relative;}
+.outcome li::before{content:'✓';position:absolute;left:0;color:var(--sage);font-weight:800;}
+.step{margin-top:28px;}
+.step-h{display:flex;align-items:center;gap:12px;}
+.step-n{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--berry);color:#fff;font-family:var(--fd);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;}
+.step-h h2{font-size:19px;}
+.step-body{margin:10px 0 0 42px;}
+.path{font-size:12.5px;color:var(--dark);background:#FBF7F2;border:1px solid var(--warm);border-radius:var(--r-sm);padding:8px 12px;margin:8px 0;}
+.path b{color:var(--berry);}
+.prompt{position:relative;background:var(--dark);border-radius:var(--r-md);padding:15px 16px;margin:10px 0;}
+.prompt .lbl{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pink);margin-bottom:7px;}
+.prompt code{font-family:var(--fm);font-size:12.5px;color:#F1E9E2;line-height:1.6;white-space:pre-wrap;display:block;}
+.note{font-size:12px;color:var(--mid);margin-top:6px;}
+.upgrade{background:var(--white);border:1px solid var(--warm);border-left:3px solid var(--berry);border-radius:var(--r-md);padding:14px 16px;margin:12px 0;box-shadow:var(--shadow);}
+.upgrade h3{font-size:14px;margin-bottom:2px;}
+.upgrade .sub{font-size:11.5px;color:var(--mid);margin-bottom:8px;}
+.upgrade .prompt{margin:6px 0 0;}
+.honest{background:#F1F4EF;border:1px solid #C8D9BE;border-radius:var(--r-lg);padding:18px 20px;margin-top:26px;}
+.honest h3{color:var(--dark-sage);margin-bottom:8px;}
+.honest li{font-size:12.5px;color:var(--dark);padding:3px 0 3px 18px;position:relative;}
+.honest li::before{content:'•';position:absolute;left:2px;color:var(--sage);font-weight:800;}
+.foot{margin-top:30px;text-align:center;font-size:12px;color:var(--mid);border-top:1px solid var(--warm);padding-top:18px;}
+.foot b{color:var(--berry);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <span class="badge">The full setup</span>
+  <h1 style="margin-top:14px;">Build your own Subscription Manager in Claude</h1>
+  <div class="divider"></div>
+  <p class="lead">The exact build behind the dashboard in the reel. One prompt gets you the basics. The rest turns it into a tool you actually keep, with a usage tracker, alternatives, and a live view that re-checks your Gmail every time you open it. No code, all free to start.</p>
+
+  <div class="outcome">
+    <h3>What you end up with</h3>
+    <ul>
+      <li>Every paid subscription pulled from your own Gmail, in one table</li>
+      <li>Your real monthly and yearly total, plus a visual of where the money goes</li>
+      <li>A weekly checklist that flags what you stopped using</li>
+      <li>Cheaper alternatives that appear when a tool goes unused</li>
+      <li>The right cancel path for each one, ready to go</li>
+      <li>A live artifact you reopen any time</li>
+    </ul>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><div class="step-n">1</div><h2>Connect your Gmail to Claude</h2></div>
+    <div class="step-body">
+      <p>This lets Claude read your receipts. It only reads, and nothing leaves your machine.</p>
+      <div class="path"><b>Claude</b> &rarr; Settings &rarr; Connectors &rarr; Gmail &rarr; Connect &rarr; allow access</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><div class="step-n">2</div><h2>The one prompt that builds it</h2></div>
+    <div class="step-body">
+      <p>Paste this into a new Claude chat. This alone gives you the table and your totals.</p>
+      <div class="prompt"><div class="lbl">Prompt 1 · the base</div><code>Connect my Gmail, then find every paid subscription and recurring charge in my inbox: receipts, invoices, renewal notices, and free trials about to convert. For each one, list the service, what it is for, the amount, the billing cycle, and the next charge date. Flag anything renewing in the next 14 days, any trial about to start charging, and any duplicate tools. Put it in one clean table with my monthly and yearly total at the top. Where a receipt does not show the amount, mark it "verify" instead of guessing.</code></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><div class="step-n">3</div><h2>Make it visual and smart</h2></div>
+    <div class="step-body">
+      <p>Send these one at a time, in the same chat. Each one adds a piece.</p>
+
+      <div class="upgrade"><h3>Where my money goes</h3><div class="sub">A ranked picture of your spend.</div>
+        <div class="prompt"><code>Add a "where my money goes" section with horizontal bars ranking my active subscriptions by monthly cost, biggest first, with each one's share of the total next to it.</code></div></div>
+
+      <div class="upgrade"><h3>Coming up</h3><div class="sub">Your next charges on a timeline.</div>
+        <div class="prompt"><code>Add a "coming up" timeline showing my next charges this month on a date line, with the amount on each.</code></div></div>
+
+      <div class="upgrade"><h3>Weekly usage tracker</h3><div class="sub">The part that tells you what to cut.</div>
+        <div class="prompt"><code>Add a weekly checklist where I tick the days I actually used each non-essential tool. Show a count out of 7 and a verdict for each (cancel candidate, barely used, earning it), reset it every Monday, and remember my ticks. Leave out essentials like my phone and storage.</code></div></div>
+
+      <div class="upgrade"><h3>Auto alternatives</h3><div class="sub">Recommendations when something goes unused.</div>
+        <div class="prompt"><code>If a tool goes unused two weeks in a row, automatically show two or three cheaper or free alternatives for it, plus roughly how much I would save and a cancel button.</code></div></div>
+
+      <div class="upgrade"><h3>Cancel the right way</h3><div class="sub">Each vendor cancels differently.</div>
+        <div class="prompt"><code>For each subscription, add the correct way to cancel it: a ready-to-send Gmail draft where the vendor cancels by email, a Google Play link where it is billed through Google Play, or the account page otherwise. Never actually cancel or send anything, just set it up for me to do.</code></div></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><div class="step-n">4</div><h2>Turn it into a live artifact</h2></div>
+    <div class="step-body">
+      <p>This is how it becomes a thing you reopen, not a one-off answer. In Claude, after it builds the dashboard, send this. It saves to your sidebar, stays there across sessions, and re-pulls your latest billing emails each time you open it.</p>
+      <div class="prompt"><div class="lbl">Prompt · make it live</div><code>Turn this into a live artifact I can reopen any time, and have it re-check my Gmail for new billing emails each time I open it.</code></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><div class="step-n">5</div><h2>Optional: a weekly nudge</h2></div>
+    <div class="step-body">
+      <p>So you actually keep the usage tracker current.</p>
+      <div class="prompt"><div class="lbl">Prompt · the reminder</div><code>Every Monday morning, remind me to update my usage checklist and tell me which of my subscriptions are looking unused.</code></div>
+    </div>
+  </div>
+
+  <div class="honest">
+    <h3>A few honest notes</h3>
+    <ul>
+      <li>Amounts come from your real receipts. Where one is not in the email, it stays marked "verify" so nothing is made up.</li>
+      <li>If you have subscriptions on a second email, add that inbox too, or just tell Claude the ones it cannot see.</li>
+      <li>Mixed currencies get converted to one only for the headline total, at an approximate rate.</li>
+      <li>Some tools (anything billed through Google Play) cancel inside Google Play, not by email. The tool points you to the right place.</li>
+      <li>It reads your inbox and stays on your machine. It drafts, you decide. It never cancels or sends on its own.</li>
+    </ul>
+  </div>
+
+  <div class="foot">
+    Save this, build it once, and check it every Monday.<br>
+    Made by <b>Vibha</b> · @vibha.in.progress
+  </div>
+
+</div>
+</body>
+</html>
